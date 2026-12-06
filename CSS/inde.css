@@ -22,6 +22,10 @@ button {
     height: 45px;
     font-size: 25px;
 }
+
+.oculto {
+    display: none;
+}
 .btn-ver-ficha {
     color: rgb(239, 236, 55);
 }

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,16 +10,18 @@
 </head>
 
 <body>
+
     <h1>Trabajos</h1>
+
     <nav>
         <button>Nuevo</button>
-        <button>Clientes</button>
+        <button id="btnClientes">Clientes</button>
         <button>Modificar</button>
         <button>Eliminar</button>
-
     </nav>
 
-    < <table>
+    <table id="tablaClientes" class="oculto">
+
         <thead>
             <tr>
                 <th>ID</th>
@@ -47,8 +50,10 @@
                 </td>
             </tr>
         </tbody>
-        </table>
-</body>
-<script type="module" src="./JS/index.js"></script>
 
+    </table>
+
+    <script type="module" src="./JS/trabajos.js"></script>
+
+</body>
 </html>
