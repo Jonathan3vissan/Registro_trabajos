@@ -1,5 +1,13 @@
+:root {
+
+    --azul-btn: blue;
+    --verde-btn: #16a34a;
+    --amarillo-btn: #efec37;
+    --fondo-body: beige;
+}
+
 body {
-    background-color: beige;
+    background-color: var(--fondo-body);
 }
 
 h1 {
@@ -16,13 +24,19 @@ nav {
 }
 
 button {
-    color: aqua;
+    color: var(--amarillo-btn);
     background-color: black;
-    width: 120px;
+    width: 150px;
     height: 45px;
     font-size: 25px;
 }
+button:hover{
+    color: var(--verde-btn);
+}
 
+button:active{
+    color: var(--azul-btn);   
+}
 .oculto {
     display: none;
 }
@@ -32,10 +46,13 @@ button {
 
 /* Cuando el cursor está encima */
 .btn-ver-ficha:hover {
-    color: green;
+    color: var(--verde-btn)
 }
-
 /* Mientras se presiona */
 .btn-ver-ficha:active {
-    color: blue;
+    color: var(--azul-btn);
+}
+#contenedorTablaClientes{
+display: flex;
+justify-content: center;
 }

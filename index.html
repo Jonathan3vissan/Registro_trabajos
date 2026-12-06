@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -11,49 +10,48 @@
 
 <body>
 
-    <h1>Trabajos</h1>
+    <h1>Clientes</h1>
 
     <nav>
         <button>Nuevo</button>
         <button id="btnClientes">Clientes</button>
-        <button>Modificar</button>
-        <button>Eliminar</button>
     </nav>
+    <div id="contenedorTablaClientes">
+        <table id="tablaClientes" class="oculto">
 
-    <table id="tablaClientes" class="oculto">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre y apellido</th>
+                    <th>Fecha de alta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre y apellido</th>
-                <th>Fecha de alta</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>Juan Pérez</td>
+                    <td>06/12/2026</td>
+                    <td>
+                        <button class="btn-ver-ficha">Ver ficha</button>
+                    </td>
+                </tr>
 
-        <tbody>
-            <tr>
-                <td>001</td>
-                <td>Juan Pérez</td>
-                <td>06/12/2026</td>
-                <td>
-                    <button class="btn-ver-ficha">Ver ficha</button>
-                </td>
-            </tr>
+                <tr>
+                    <td>002</td>
+                    <td>María López</td>
+                    <td>05/12/2026</td>
+                    <td>
+                        <button class="btn-ver-ficha">Ver ficha</button>
+                    </td>
+                </tr>
+            </tbody>
 
-            <tr>
-                <td>002</td>
-                <td>María López</td>
-                <td>05/12/2026</td>
-                <td>
-                    <button class="btn-ver-ficha">Ver ficha</button>
-                </td>
-            </tr>
-        </tbody>
-
-    </table>
-
+        </table>
+    </div>
     <script type="module" src="./JS/trabajos.js"></script>
 
 </body>
+
 </html>
