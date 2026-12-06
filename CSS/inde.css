@@ -5,6 +5,7 @@ body {
 h1 {
     text-align: center;
     font-size: 70px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 nav {
@@ -14,10 +15,23 @@ nav {
     gap: 5px;
 }
 
-button{
+button {
     color: aqua;
     background-color: black;
-    width: 100px;
+    width: 120px;
     height: 45px;
     font-size: 25px;
+}
+.btn-ver-ficha {
+    color: rgb(239, 236, 55);
+}
+
+/* Cuando el cursor está encima */
+.btn-ver-ficha:hover {
+    color: green;
+}
+
+/* Mientras se presiona */
+.btn-ver-ficha:active {
+    color: blue;
 }
