@@ -1,3 +1,8 @@
+
+-- =====================================================
+-- BASE DE DATOS: GESTION
+-- =====================================================
+
 DROP DATABASE IF EXISTS gestion;
 
 CREATE DATABASE gestion
@@ -5,6 +10,12 @@ DEFAULT CHARACTER SET utf8mb4
 COLLATE utf8mb4_0900_ai_ci;
 
 USE gestion;
+
+
+-- =====================================================
+-- TABLA: USUARIOS
+-- =====================================================
+
 CREATE TABLE usuarios (
     id_usuario INT UNSIGNED AUTO_INCREMENT,
     nombre VARCHAR(100) NOT NULL,
@@ -23,6 +34,9 @@ DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
 
 
+-- =====================================================
+-- TABLA: CLIENTES
+-- =====================================================
 
 CREATE TABLE clientes (
     id_cliente INT UNSIGNED AUTO_INCREMENT,
@@ -44,7 +58,10 @@ DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
 
 
--- TABLA DIRECCIONES
+-- =====================================================
+-- TABLA: DIRECCIONES
+-- =====================================================
+
 CREATE TABLE direcciones (
     id_direccion INT UNSIGNED AUTO_INCREMENT,
     id_cliente INT UNSIGNED NOT NULL,
@@ -77,10 +94,12 @@ DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
 
 
--- TABLA TRABAJOS
+-- =====================================================
+-- TABLA: TRABAJOS
+-- =====================================================
+
 CREATE TABLE trabajos (
     id_trabajo INT UNSIGNED AUTO_INCREMENT,
-    id_cliente INT UNSIGNED NOT NULL,
     id_direccion INT UNSIGNED NOT NULL,
     titulo VARCHAR(150) NOT NULL,
     descripcion TEXT NULL,
@@ -94,10 +113,6 @@ CREATE TABLE trabajos (
 
     PRIMARY KEY (id_trabajo),
 
-    CONSTRAINT fk_trabajos_clientes
-        FOREIGN KEY (id_cliente)
-        REFERENCES clientes(id_cliente),
-
     CONSTRAINT fk_trabajos_direcciones
         FOREIGN KEY (id_direccion)
         REFERENCES direcciones(id_direccion),
@@ -106,12 +121,15 @@ CREATE TABLE trabajos (
         FOREIGN KEY (id_usuario)
         REFERENCES usuarios(id_usuario)
 
-) ENGINE=InnoDB=utf8mb4
-COLLATE=utf
-DEFAULT CHARSET8mb4_0900_ai_ci;
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
 
 
--- TABLA PRESUPUESTOS
+-- =====================================================
+-- TABLA: PRESUPUESTOS
+-- =====================================================
+
 CREATE TABLE presupuestos (
     id_presupuesto INT UNSIGNED AUTO_INCREMENT,
     id_trabajo INT UNSIGNED NOT NULL,
@@ -139,3 +157,36 @@ CREATE TABLE presupuestos (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- =====================================================
+-- TABLA: PRESUPUESTO_DETALLES
+-- =====================================================
+
+CREATE TABLE presupuesto_detalles (
+    id_detalle INT UNSIGNED AUTO_INCREMENT,
+    id_presupuesto INT UNSIGNED NOT NULL,
+    tipo_concepto VARCHAR(30) NOT NULL DEFAULT 'Otro',
+    concepto VARCHAR(150) NOT NULL,
+    descripcion TEXT NULL,
+    cantidad DECIMAL(10,2) NOT NULL DEFAULT 1.00,
+    unidad_medida VARCHAR(30) NULL,
+    precio_unitario DECIMAL(12,2) NOT NULL,
+    subtotal DECIMAL(14,2)
+        GENERATED ALWAYS AS (cantidad * precio_unitario) STORED,
+    orden INT UNSIGNED NOT NULL DEFAULT 1,
+
+    PRIMARY KEY (id_detalle),
+
+    CONSTRAINT fk_detalles_presupuestos
+        FOREIGN KEY (id_presupuesto)
+        REFERENCES presupuestos(id_presupuesto)
+
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- =====================================================
+-- FIN DEL ESQUEMA
+-- =====================================================
