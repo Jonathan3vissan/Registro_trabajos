@@ -106,6 +106,36 @@ CREATE TABLE trabajos (
         FOREIGN KEY (id_usuario)
         REFERENCES usuarios(id_usuario)
 
+) ENGINE=InnoDB=utf8mb4
+COLLATE=utf
+DEFAULT CHARSET8mb4_0900_ai_ci;
+
+
+-- TABLA PRESUPUESTOS
+CREATE TABLE presupuestos (
+    id_presupuesto INT UNSIGNED AUTO_INCREMENT,
+    id_trabajo INT UNSIGNED NOT NULL,
+    numero_version INT UNSIGNED NOT NULL,
+    estado VARCHAR(30) NOT NULL DEFAULT 'Pendiente de aceptación',
+    fecha_emision DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_vencimiento DATETIME NOT NULL,
+    observaciones TEXT NULL,
+    total DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    id_usuario INT UNSIGNED NOT NULL,
+
+    PRIMARY KEY (id_presupuesto),
+
+    CONSTRAINT fk_presupuestos_trabajos
+        FOREIGN KEY (id_trabajo)
+        REFERENCES trabajos(id_trabajo),
+
+    CONSTRAINT fk_presupuestos_usuarios
+        FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario),
+
+    CONSTRAINT uq_presupuesto_version
+        UNIQUE (id_trabajo, numero_version)
+
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
